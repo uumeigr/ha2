@@ -156,7 +156,7 @@ def load_policy_auto(ckpt_path: str, device: str = "cuda:0"):
     return LegacyBaselineWrapper(ckpt_path, device=device)
 
 
-def evaluate_model(label: str, ckpt_path: str, num_episodes: int = 5, max_steps: int = 120, exec_horizon: int = 8, video_prefix: str = "eval"):
+def evaluate_model(label: str, ckpt_path: str, num_episodes: int = 5, max_steps: int = 160, exec_horizon: int = 4, video_prefix: str = "eval"):
     print(f"\n==========================================", flush=True)
     print(f"Evaluating: {label} ({ckpt_path})", flush=True)
     print(f"==========================================", flush=True)
@@ -172,7 +172,7 @@ def evaluate_model(label: str, ckpt_path: str, num_episodes: int = 5, max_steps:
     for ep in range(num_episodes):
         np.random.seed(100 + ep)
         obs = env.reset()
-        instruction = obs.get("instruction", "Pick up the red water cup from the table")
+        instruction = obs.get("instruction", "Pick up the red water cup steadily")
         init_obj_z = float(env.data.xpos[env.cup_id][2])
         peak_z = init_obj_z
 
