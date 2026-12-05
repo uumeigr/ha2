@@ -1,0 +1,40 @@
+robot:
+  action_dim: 17
+  proprio_dim: 34
+  action_horizon: 16
+  control_freq_hz: 50
+
+teacher:
+  model_id: "praxis-ai/Praxis-1"
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  hidden_dim: 4096
+
+student:
+  model_id: "Qwen/Qwen3-VL-8B-Instruct"
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  hidden_dim: 3584
+
+pear:
+  latent_dim: 256
+  num_heads: 4
+  dropout: 0.1
+
+neural_ode_moe:
+  num_experts: 4
+  top_k: 2
+  ode_steps: 8
+  solver: "rk4"
+  aux_loss_weight: 0.02
+
+training:
+  batch_size: 8
+  lr: 2.0e-4
+  epochs: 30
+  distill_weight: 0.5
+  save_dir: "checkpoints"
