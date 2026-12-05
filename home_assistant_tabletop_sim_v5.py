@@ -388,7 +388,7 @@ while data.time < duration:
 
 renderer.close()
 
-media.write_video("tabletop_interaction_v5.mp4", frames_observer, fps=fps)
-media.write_video("head_pov_v5.mp4", frames_head, fps=fps)
-print("仿真完成！已保存 tabletop_interaction_v5.mp4 和 head_pov_v5.mp4")
+media.write_video("videos/tabletop_interaction_v5.mp4", frames_observer, fps=fps)
+media.write_video("videos/head_pov_v5.mp4", frames_head, fps=fps)
+print("仿真完成！已保存 videos/tabletop_interaction_v5.mp4 和 videos/head_pov_v5.mp4")
 media.show_video(frames_observer, fps=fps)
